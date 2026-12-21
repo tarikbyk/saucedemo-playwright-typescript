@@ -57,8 +57,8 @@ Bir ticket = bir branch = bir PR. Kapsam dışı değişiklik aynı PR'a eklenme
   - `feat(pages): QA-9 page object sınıfları`
   - `ci(ci): QA-11 playwright github actions pipeline`
 
-PR'lar **squash merge** edilir: PR başlığı `main`'deki commit mesajı olur. Bu yüzden PR başlığı da
-bu biçime uymak zorundadır.
+PR'lar **squash merge** edilir: PR başlığı `main`'deki commit'in başlığı, PR açıklaması da gövdesi olur.
+Bu yüzden PR başlığı da bu biçime uymak zorundadır; açıklama da şablona göre özenle doldurulur.
 
 ## Pull request
 
