@@ -1,0 +1,16 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Ortam değişkenleri (kullanıcı bilgileri)
+.env
+
+# Yerel araç dosyaları (MCP oturum kayıtları, kişisel Claude ayarları)
+/.playwright-mcp/
+/.playwright/
+.claude/settings.local.json
