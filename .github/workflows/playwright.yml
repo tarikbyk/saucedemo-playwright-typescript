@@ -7,22 +7,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Aynı PR'a yeni push gelince eski koşu iptal edilir.
+# Aynı PR'a yeni push gelince eski koşu iptal edilir; main'deki koşular iptal edilmez
+# (her main commit'i 3 tarayıcıda doğrulansın).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
-
-env:
-  SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
-  SAUCE_STANDARD_USER: ${{ secrets.SAUCE_STANDARD_USER }}
-  SAUCE_LOCKED_OUT_USER: ${{ secrets.SAUCE_LOCKED_OUT_USER }}
-  SAUCE_PROBLEM_USER: ${{ secrets.SAUCE_PROBLEM_USER }}
-  SAUCE_PERFORMANCE_GLITCH_USER: ${{ secrets.SAUCE_PERFORMANCE_GLITCH_USER }}
-  SAUCE_ERROR_USER: ${{ secrets.SAUCE_ERROR_USER }}
-  SAUCE_VISUAL_USER: ${{ secrets.SAUCE_VISUAL_USER }}
 
 jobs:
   test:
@@ -53,6 +45,15 @@ jobs:
 
       - name: Testleri çalıştır
         run: npx playwright test --project=${{ matrix.project }}
+        # Secret'lar yalnızca testlerin çalıştığı adıma verilir (npm ci vb. adımlara geçmez).
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+          SAUCE_STANDARD_USER: ${{ secrets.SAUCE_STANDARD_USER }}
+          SAUCE_LOCKED_OUT_USER: ${{ secrets.SAUCE_LOCKED_OUT_USER }}
+          SAUCE_PROBLEM_USER: ${{ secrets.SAUCE_PROBLEM_USER }}
+          SAUCE_PERFORMANCE_GLITCH_USER: ${{ secrets.SAUCE_PERFORMANCE_GLITCH_USER }}
+          SAUCE_ERROR_USER: ${{ secrets.SAUCE_ERROR_USER }}
+          SAUCE_VISUAL_USER: ${{ secrets.SAUCE_VISUAL_USER }}
 
       - name: HTML raporu yükle
         if: ${{ !cancelled() }}
