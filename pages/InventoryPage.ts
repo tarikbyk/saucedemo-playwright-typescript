@@ -1,19 +1,21 @@
 import { expect, Locator } from '@playwright/test';
 import { Product } from '../data/products';
 import { BasePage } from './BasePage';
+import { ProductPage } from './ProductPage';
 
 export class InventoryPage extends BasePage {
   readonly list = this.page.locator('[data-test="inventory-list"]');
   readonly items = this.page.locator('[data-test="inventory-item"]');
-  readonly itemButtons = this.page.locator('.inventory_item button');
+  readonly itemButtons = this.items.locator('button');
 
   async goto() {
     await this.page.goto('/inventory.html');
   }
 
-  async expectLoaded() {
-    await expect(this.page).toHaveURL('/inventory.html');
-    await expect(this.title).toHaveText('Products');
+  // timeout: yavaş kullanıcılar (performance_glitch_user) için uzatılabilir.
+  async expectLoaded(options: { timeout?: number } = {}) {
+    await expect(this.page).toHaveURL('/inventory.html', options);
+    await expect(this.title).toHaveText('Products', options);
   }
 
   addButton(product: Product): Locator {
@@ -34,8 +36,7 @@ export class InventoryPage extends BasePage {
 
   // Ürün adına tıklayıp detay sayfasının çizilmesini bekler.
   async openProduct(product: Product) {
-    await this.page.locator('[data-test="inventory-item-name"]', { hasText: product.name }).click();
-    await expect(this.page).toHaveURL(`/inventory-item.html?id=${product.id}`);
-    await expect(this.page.locator('[data-test="back-to-products"]')).toBeVisible();
+    await this.items.getByText(product.name, { exact: true }).click();
+    await new ProductPage(this.page).expectLoaded(product);
   }
 }

@@ -1,10 +1,11 @@
 import { expect } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { CheckoutCompletePage } from './CheckoutCompletePage';
 
 // Ödeme 2. adım: /checkout-step-two.html ("Checkout: Overview")
 export class CheckoutOverviewPage extends BasePage {
-  readonly items = this.page.locator('.cart_item');
-  readonly quantities = this.page.locator('.cart_quantity');
+  readonly items = this.page.locator('[data-test="inventory-item"]');
+  readonly quantities = this.page.locator('[data-test="item-quantity"]');
   readonly itemNames = this.page.locator('[data-test="inventory-item-name"]');
   readonly itemDescriptions = this.page.locator('[data-test="inventory-item-desc"]');
   readonly itemPrices = this.page.locator('[data-test="inventory-item-price"]');
@@ -35,6 +36,6 @@ export class CheckoutOverviewPage extends BasePage {
 
   async finish() {
     await this.finishButton.click();
-    await expect(this.page.locator('[data-test="back-to-products"]')).toBeVisible();
+    await new CheckoutCompletePage(this.page).expectLoaded();
   }
 }

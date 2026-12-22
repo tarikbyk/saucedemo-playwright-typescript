@@ -1,6 +1,7 @@
 import { expect, Locator } from '@playwright/test';
 import { Product } from '../data/products';
 import { BasePage } from './BasePage';
+import { ProductPage } from './ProductPage';
 
 export class CartPage extends BasePage {
   readonly list = this.page.locator('[data-test="cart-list"]');
@@ -20,9 +21,22 @@ export class CartPage extends BasePage {
     await expect(this.title).toHaveText('Your Cart');
   }
 
-  // Sepetteki bir ürünün satırı (adet, fiyat, açıklama, Remove bu satırın içinde aranır).
+  // Sepetteki bir ürünün satırı. Ad tam eşleşmeyle aranır (bir ürün adı başka bir adın parçası olsa da
+  // yanlış satır seçilmez).
   row(product: Product): Locator {
-    return this.items.filter({ hasText: product.name });
+    return this.items.filter({ has: this.page.getByText(product.name, { exact: true }) });
+  }
+
+  rowQuantity(product: Product): Locator {
+    return this.row(product).locator('[data-test="item-quantity"]');
+  }
+
+  rowPrice(product: Product): Locator {
+    return this.row(product).locator('[data-test="inventory-item-price"]');
+  }
+
+  rowDescription(product: Product): Locator {
+    return this.row(product).locator('[data-test="inventory-item-desc"]');
   }
 
   removeButton(product: Product): Locator {
@@ -44,7 +58,7 @@ export class CartPage extends BasePage {
   }
 
   async openProduct(product: Product) {
-    await this.itemNames.filter({ hasText: product.name }).click();
-    await expect(this.page.locator('[data-test="back-to-products"]')).toBeVisible();
+    await this.items.getByText(product.name, { exact: true }).click();
+    await new ProductPage(this.page).expectLoaded(product);
   }
 }

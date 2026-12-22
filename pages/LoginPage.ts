@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { PASSWORD } from '../data/users';
+import { InventoryPage } from './InventoryPage';
 
 export class LoginPage {
   readonly username: Locator;
@@ -31,8 +32,7 @@ export class LoginPage {
   async loginAs(username: string, options: { timeout?: number } = {}) {
     await this.goto();
     await this.login(username);
-    await expect(this.page).toHaveURL('/inventory.html', options);
-    await expect(this.page.locator('[data-test="title"]')).toHaveText('Products', options);
+    await new InventoryPage(this.page).expectLoaded(options);
   }
 
   async expectOnLoginPage() {

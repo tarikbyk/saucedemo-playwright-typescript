@@ -1,4 +1,5 @@
 import { expect, Locator } from '@playwright/test';
+import { CUSTOMER } from '../data/checkout';
 import { BasePage } from './BasePage';
 
 // Ödeme 1. adım: /checkout-step-one.html ("Checkout: Your Information")
@@ -20,18 +21,34 @@ export class CheckoutInfoPage extends BasePage {
     await expect(this.title).toHaveText('Checkout: Your Information');
   }
 
-  // Form açıldıktan hemen sonra yazılan ilk değer bazen siliniyor (WebKit'te gözlendi:
-  // sayfa ilk çizimden sonra formu bir kez daha çiziyor). Bu yüzden ilk alan doğrulanarak yazılır.
-  // Değer boş bırakılmak istenen alanlara dokunulmaz.
+  // Form açıldıktan hemen sonra yazılan değer bazen siliniyor (WebKit'te gözlendi: sayfa ilk
+  // çizimden sonra formu bir kez daha çiziyor). Hangi alan önce yazılırsa yazılsın etkilenebildiği
+  // için verilen her alan doğrulanarak yazılır. Değer boş bırakılmak istenen alanlara dokunulmaz.
   async fill(info: { firstName?: string; lastName?: string; postalCode?: string }) {
-    if (info.firstName !== undefined) await fillAndVerify(this.firstName, info.firstName);
+    if (info.firstName !== undefined) await this.fillAndVerify(this.firstName, info.firstName);
+    if (info.lastName !== undefined) await this.fillAndVerify(this.lastName, info.lastName);
+    if (info.postalCode !== undefined) await this.fillAndVerify(this.postalCode, info.postalCode);
+  }
+
+  // Değerleri doğrulamadan bir kez yazar. Yalnızca sitenin girdiyi bozduğu bilinen durumları
+  // (problem_user, error_user) gözlemleyen testler içindir; diğer her yerde fill() kullanılır.
+  async fillOnce(info: { firstName?: string; lastName?: string; postalCode?: string }) {
+    if (info.firstName !== undefined) await this.firstName.fill(info.firstName);
     if (info.lastName !== undefined) await this.lastName.fill(info.lastName);
     if (info.postalCode !== undefined) await this.postalCode.fill(info.postalCode);
   }
 
-  // Varsayılan geçerli bilgilerle formu doldurur ve özet sayfasına geçer.
+  // Alanı doldurur ve değerin gerçekten yazıldığını görene kadar tekrar dener.
+  async fillAndVerify(field: Locator, value: string) {
+    await expect(async () => {
+      await field.fill(value);
+      await expect(field).toHaveValue(value, { timeout: 1000 });
+    }).toPass({ timeout: 10000 });
+  }
+
+  // Geçerli müşteri bilgileriyle (data/checkout.ts) formu doldurur ve özet sayfasına geçer.
   async fillValidAndContinue() {
-    await this.fill({ firstName: 'Ali', lastName: 'Veli', postalCode: '12345' });
+    await this.fill(CUSTOMER);
     await this.continueButton.click();
     await expect(this.title).toHaveText('Checkout: Overview');
   }
@@ -39,11 +56,4 @@ export class CheckoutInfoPage extends BasePage {
   async expectError(text: string) {
     await expect(this.error).toHaveText(text);
   }
-}
-
-async function fillAndVerify(field: Locator, value: string) {
-  await expect(async () => {
-    await field.fill(value);
-    await expect(field).toHaveValue(value, { timeout: 1000 });
-  }).toPass({ timeout: 10000 });
 }
