@@ -19,7 +19,7 @@ export default defineConfig({
      açmak için: npm run report). */
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
+    baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',
 
     /* Hata incelemesi: her çalıştırma kaydedilir, yalnızca kalan ya da tekrar denenen çalıştırmaların
        kaydı saklanır (test-results/ altında). Trace: npx playwright show-trace <dosya> veya HTML rapordan. */
