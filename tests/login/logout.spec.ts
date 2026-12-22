@@ -9,11 +9,8 @@ test.describe('Giriş (Login) Akışları', () => {
 
     // 2. Sol üstteki burger menüyü (Open Menu) aç
     await inventoryPage.openMenu();
-    await expect(inventoryPage.allItemsLink).toBeVisible();
-    await expect(inventoryPage.dynamicCatalogLink).toBeVisible();
-    await expect(inventoryPage.aboutLink).toBeVisible();
-    await expect(inventoryPage.logoutLink).toBeVisible();
-    await expect(inventoryPage.resetAppStateLink).toBeVisible();
+    // Menü açık ve beş öğe (All Items, Dynamic Catalog, About, Logout, Reset App State) görüntü alanında
+    await inventoryPage.expectMenuOpen();
 
     // 3. Logout bağlantısına tıkla
     await inventoryPage.logoutLink.click();
