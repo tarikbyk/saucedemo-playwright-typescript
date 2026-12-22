@@ -34,8 +34,9 @@ export class BasePage {
     else await expect(this.cartBadge).toHaveText(String(count));
   }
 
-  // Menü kapalıyken de DOM'da (ekran dışında) durur ve öğeleri Playwright'a "görünür" gelir; bu yüzden açıklık
-  // .bm-menu-wrap üzerindeki aria-hidden değeriyle, öğenin kullanılabilirliği ayrıca görünürlüğüyle kontrol edilir.
+  // Menü kapalıyken de DOM'da (ekran dışında) durur. Öğeleri, menü hiç açılmamışken ve kapanma animasyonu sürerken
+  // (~0,8 sn) Playwright'a "görünür" gelir; bu yüzden açıklık .bm-menu-wrap üzerindeki aria-hidden değeriyle,
+  // öğenin kullanılabilirliği ayrıca görünürlüğüyle kontrol edilir.
   async openMenu() {
     await expect(() => this.tryOpenMenu(this.logoutLink)).toPass({ timeout: 15000 });
   }
@@ -43,15 +44,17 @@ export class BasePage {
   // Tek deneme; yeniden deneme çağıran metodun toPass'ine bırakılır (iç içe toPass olmasın diye).
   // - Menü kapalıysa (aria-hidden != "false") açar.
   // - Menü "açık" görünüp `item` görünmüyorsa (WebKit'te gözlendi: aria-hidden="false" iken öğeler görünmez
-  //   kalabiliyor) kapatıp yeniden açar; yalnızca aria-hidden'a bakılsaydı döngü bu durumda takılırdı.
+  //   kalabiliyor) Escape ile kapatıp aynı denemede yeniden açar. Yeniden açma kararı bayrağa bağlıdır:
+  //   kapanma animasyonu sürerken öğe hâlâ "görünür" geldiği için görünürlüğe yeniden bakılmaz.
   private async tryOpenMenu(item: Locator) {
     const open = (await this.menu.getAttribute('aria-hidden')) === 'false';
-    if (open && !(await item.isVisible())) {
+    const reopen = open && !(await item.isVisible());
+    if (reopen) {
       // Kapatma butonu bu durumda tıklanamayabiliyor; menü Escape ile de kapanır.
       await this.page.keyboard.press('Escape');
       await expect(this.menu).toHaveAttribute('aria-hidden', 'true', { timeout: 2000 });
     }
-    if (!open || !(await item.isVisible())) {
+    if (!open || reopen) {
       await this.menuButton.click();
     }
     await expect(this.menu).toHaveAttribute('aria-hidden', 'false', { timeout: 2000 });
