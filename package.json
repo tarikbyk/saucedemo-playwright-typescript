@@ -1,0 +1,30 @@
+{
+  "name": "saucedemo-playwright-typescript",
+  "version": "1.0.0",
+  "description": "saucedemo.com için Playwright test framework'ü",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "npm run typecheck && playwright test",
+    "test:login": "playwright test tests/login",
+    "test:cart": "playwright test tests/cart",
+    "test:checkout": "playwright test tests/checkout",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:known-bugs": "playwright test --grep @known-bug",
+    "test:stable": "playwright test --grep-invert @known-bug",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.1.2"
+  }
+}
