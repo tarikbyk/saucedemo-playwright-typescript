@@ -3,16 +3,23 @@
 
 import { test, expect } from '../../fixtures';
 import { USERS } from '../../data/users';
+import { ALL_PRODUCTS } from '../../data/products';
+
+const users = [USERS.problem, USERS.performanceGlitch, USERS.error, USERS.visual];
 
 test.describe('Giriş (Login) Akışları', () => {
-  test('Diğer geçerli kullanıcılarla giriş (problem_user, performance_glitch_user, error_user, visual_user)', async ({ page, loginPage, inventoryPage }) => {
-    // 1. Her kullanıcı için ayrı temiz oturumda <şifre> ile giriş yap
-    for (const user of [USERS.problem, USERS.performanceGlitch, USERS.error, USERS.visual]) {
-      await page.context().clearCookies();
-      // performance_glitch_user kasıtlı olarak yavaş açılıyor
-      const timeout = user === USERS.performanceGlitch ? 30000 : 10000;
-      await loginPage.loginAs(user, { timeout });
-      await expect(inventoryPage.items).toHaveCount(6, { timeout });
-    }
-  });
+  // Her kullanıcı ayrı bir test: kendi tarayıcı context'i (temiz oturum) ve raporda ayrı satır.
+  for (const user of users) {
+    test.describe(() => {
+      test.use({ user });
+
+      test(`Diğer geçerli kullanıcılarla giriş: ${user}`, async ({ loggedIn: inventoryPage }) => {
+        // performance_glitch_user girişte kasıtlı olarak bekletir (loggedIn 30 sn bekler); test süresi de uzatılır
+        if (user === USERS.performanceGlitch) test.slow();
+
+        // 1. <şifre> ile giriş yap (loggedIn fixture'ı: /inventory.html ve 'Products' doğrulanır)
+        await expect(inventoryPage.items).toHaveCount(ALL_PRODUCTS.length);
+      });
+    });
+  }
 });
