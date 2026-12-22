@@ -62,11 +62,15 @@ export class BasePage {
   }
 
   // Menünün gerçekten açık olduğunu doğrular. Kapalı menünün öğeleri ekran dışında durduğu halde "görünür"
-  // sayılabildiği için toBeVisible yetmez: aria-hidden ve öğelerin görüntü alanında olması birlikte kontrol edilir.
+  // sayılabildiği için toBeVisible yetmez; iki kontrol birlikte gerekir:
+  // - aria-hidden="false": kapanma animasyonu sırasında öğeler (Firefox/WebKit'te) hâlâ görüntü alanında olduğundan
+  //   bu durumu yalnızca aria-hidden yakalar.
+  // - öğelerin tamamen görüntü alanında olması (ratio: 1): menü hiç açılmamışsa ya da açılış animasyonu yarıda
+  //   kaldıysa yakalar; oran > 0 açılış animasyonunun ortasında da geçerdi.
   async expectMenuOpen() {
     await expect(this.menu).toHaveAttribute('aria-hidden', 'false');
     for (const item of [this.allItemsLink, this.dynamicCatalogLink, this.aboutLink, this.logoutLink, this.resetAppStateLink]) {
-      await expect(item).toBeInViewport();
+      await expect(item).toBeInViewport({ ratio: 1 });
     }
   }
 
