@@ -1,0 +1,70 @@
+import { expect, Locator, Page } from '@playwright/test';
+
+// Giriş yapıldıktan sonraki tüm sayfalarda ortak olan üst bar: başlık, sepet ikonu, burger menü.
+export class BasePage {
+  readonly title: Locator;
+  readonly cartLink: Locator;
+  readonly cartBadge: Locator;
+  readonly menuButton: Locator;
+  readonly menu: Locator;
+  readonly allItemsLink: Locator;
+  readonly dynamicCatalogLink: Locator;
+  readonly aboutLink: Locator;
+  readonly logoutLink: Locator;
+  readonly resetAppStateLink: Locator;
+
+  constructor(readonly page: Page) {
+    this.title = page.locator('[data-test="title"]');
+    this.cartLink = page.locator('.shopping_cart_link');
+    this.cartBadge = page.locator('.shopping_cart_badge');
+    this.menuButton = page.locator('#react-burger-menu-btn');
+    this.menu = page.locator('.bm-menu-wrap');
+    this.allItemsLink = page.getByRole('button', { name: 'All Items' });
+    this.dynamicCatalogLink = page.getByRole('button', { name: 'Dynamic Catalog' });
+    this.aboutLink = page.getByRole('link', { name: 'About' });
+    this.logoutLink = page.locator('#logout_sidebar_link');
+    this.resetAppStateLink = page.locator('#reset_sidebar_link');
+  }
+
+  // Sepet rozeti: 0 ise rozet hiç görünmez.
+  async expectCartCount(count: number) {
+    if (count === 0) await expect(this.cartBadge).toHaveCount(0);
+    else await expect(this.cartBadge).toHaveText(String(count));
+  }
+
+  // Menü kapalıyken de DOM'da (ekran dışında) durduğu için görünürlüğe değil,
+  // .bm-menu-wrap üzerindeki aria-hidden değerine bakılır. Tıklama kaçarsa tekrar denenir.
+  async openMenu() {
+    await expect(async () => {
+      if ((await this.menu.getAttribute('aria-hidden')) !== 'false') {
+        await this.menuButton.click();
+      }
+      await expect(this.menu).toHaveAttribute('aria-hidden', 'false', { timeout: 2000 });
+    }).toPass({ timeout: 15000 });
+  }
+
+  // Menüden bir öğeye tıklar. Sayfa geçişinden hemen sonra site sayfayı bir kez daha çizip
+  // açılan menüyü kapatabiliyor (Firefox'ta gözlendi); o durumda menü yeniden açılıp tekrar tıklanır.
+  async clickMenuItem(item: Locator) {
+    await expect(async () => {
+      await this.openMenu();
+      await item.click({ timeout: 3000 });
+    }).toPass({ timeout: 20000 });
+  }
+
+  async logout() {
+    await this.clickMenuItem(this.logoutLink);
+    await expect(this.page.locator('[data-test="login-button"]')).toBeVisible();
+  }
+
+  async resetAppState() {
+    await this.clickMenuItem(this.resetAppStateLink);
+  }
+
+  // Sepet sayfasına geçer ve sayfanın gerçekten çizildiğini bekler
+  // (site önce adresi değiştirip sonra sayfayı çiziyor).
+  async openCart() {
+    await this.cartLink.click();
+    await expect(this.title).toHaveText('Your Cart');
+  }
+}
