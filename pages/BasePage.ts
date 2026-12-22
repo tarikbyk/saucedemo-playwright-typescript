@@ -34,26 +34,38 @@ export class BasePage {
     else await expect(this.cartBadge).toHaveText(String(count));
   }
 
-  // Menü kapalıyken de DOM'da (ekran dışında) durduğu için görünürlüğe değil,
-  // .bm-menu-wrap üzerindeki aria-hidden değerine bakılır. Tıklama kaçarsa tekrar denenir.
+  // Menü kapalıyken de DOM'da (ekran dışında) durur. Öğeleri, menü hiç açılmamışken ve kapanma animasyonu sürerken
+  // (~0,8 sn) Playwright'a "görünür" gelir; bu yüzden açıklık .bm-menu-wrap üzerindeki aria-hidden değeriyle,
+  // öğenin kullanılabilirliği ayrıca görünürlüğüyle kontrol edilir.
   async openMenu() {
-    await expect(() => this.tryOpenMenu()).toPass({ timeout: 15000 });
+    await expect(() => this.tryOpenMenu(this.logoutLink)).toPass({ timeout: 15000 });
   }
 
-  // Tek deneme: menü kapalıysa butona basar ve açıldığını kısa süre bekler. Yeniden deneme
-  // çağıran metodun toPass'ine bırakılır (iç içe toPass olmasın diye).
-  private async tryOpenMenu() {
-    if ((await this.menu.getAttribute('aria-hidden')) !== 'false') {
+  // Tek deneme; yeniden deneme çağıran metodun toPass'ine bırakılır (iç içe toPass olmasın diye).
+  // - Menü kapalıysa (aria-hidden != "false") açar.
+  // - Menü "açık" görünüp `item` görünmüyorsa (WebKit'te gözlendi: aria-hidden="false" iken öğeler görünmez
+  //   kalabiliyor) Escape ile kapatıp aynı denemede yeniden açar. Yeniden açma kararı bayrağa bağlıdır:
+  //   kapanma animasyonu sürerken öğe hâlâ "görünür" geldiği için görünürlüğe yeniden bakılmaz.
+  private async tryOpenMenu(item: Locator) {
+    const open = (await this.menu.getAttribute('aria-hidden')) === 'false';
+    const reopen = open && !(await item.isVisible());
+    if (reopen) {
+      // Kapatma butonu bu durumda tıklanamayabiliyor; menü Escape ile de kapanır.
+      await this.page.keyboard.press('Escape');
+      await expect(this.menu).toHaveAttribute('aria-hidden', 'true', { timeout: 2000 });
+    }
+    if (!open || reopen) {
       await this.menuButton.click();
     }
     await expect(this.menu).toHaveAttribute('aria-hidden', 'false', { timeout: 2000 });
+    await expect(item).toBeVisible({ timeout: 2000 });
   }
 
   // Menüden bir öğeye tıklar. Sayfa geçişinden hemen sonra site sayfayı bir kez daha çizip
   // açılan menüyü kapatabiliyor (Firefox'ta gözlendi); o durumda menü yeniden açılıp tekrar tıklanır.
   async clickMenuItem(item: Locator) {
     await expect(async () => {
-      await this.tryOpenMenu();
+      await this.tryOpenMenu(item);
       await item.click({ timeout: 3000 });
     }).toPass({ timeout: 20000 });
   }
