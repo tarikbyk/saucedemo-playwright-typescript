@@ -2,7 +2,7 @@
 
 ## Application Overview
 
-https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet (Cart) akışlarının test planı. Tüm senaryolar boş/temiz başlangıç durumunu varsayar (yeni tarayıcı oturumu, giriş yapılmamış, sepet boş). Kullanıcılar: standard_user, locked_out_user, problem_user, performance_glitch_user, error_user, visual_user; ortak şifre: secret_sauce. Seçiciler: [data-test="username"], [data-test="password"], [data-test="login-button"], [data-test="error"], [data-test="error-button"], #react-burger-menu-btn, #logout_sidebar_link, .shopping_cart_link, .shopping_cart_badge, [data-test="add-to-cart-sauce-labs-backpack"], [data-test="remove-sauce-labs-backpack"], [data-test="continue-shopping"], [data-test="checkout"], [data-test="continue"], [data-test="cancel"], [data-test="back-to-products"], [data-test="add-to-cart"], [data-test="remove"]. Keşif notları: Sepet kalıcılığı (reload ve logout/login sonrası) çalışıyor; boş sepetle Checkout engellenmiyor; ürün detay sayfası URL'si inventory-item.html?id=N biçimindedir (id=4 Sauce Labs Backpack, id=0 Sauce Labs Bike Light); konsolda 'Permissions policy violation: unload is not allowed' hatası görülür (işlevi etkilemiyor).
+https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet (Cart) akışlarının test planı. Tüm senaryolar boş/temiz başlangıç durumunu varsayar (yeni tarayıcı oturumu, giriş yapılmamış, sepet boş). Kullanıcılar: standard_user, locked_out_user, problem_user, performance_glitch_user, error_user, visual_user; ortak şifre: saucedemo giriş sayfasında yazan demo şifresi (testlerde `.env`'deki `SAUCE_PASSWORD`, `data/users.ts` üzerinden; testlere gömülmez). Seçiciler: [data-test="username"], [data-test="password"], [data-test="login-button"], [data-test="error"], [data-test="error-button"], #react-burger-menu-btn, #logout_sidebar_link, .shopping_cart_link, .shopping_cart_badge, [data-test="add-to-cart-sauce-labs-backpack"], [data-test="remove-sauce-labs-backpack"], [data-test="continue-shopping"], [data-test="checkout"], [data-test="continue"], [data-test="cancel"], [data-test="back-to-products"], [data-test="add-to-cart"], [data-test="remove"]. Keşif notları: Sepet kalıcılığı (reload ve logout/login sonrası) çalışıyor; boş sepetle Checkout engellenmiyor; ürün detay sayfası URL'si inventory-item.html?id=N biçimindedir (id=4 Sauce Labs Backpack, id=0 Sauce Labs Bike Light); konsolda 'Permissions policy violation: unload is not allowed' hatası görülür (işlevi etkilemiyor).
 
 ## Test Scenarios
 
@@ -17,7 +17,7 @@ https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet 
 **Steps:**
   1. https://www.saucedemo.com/ adresine git. Başlangıç: giriş yapılmamış.
     - expect: Login formu görünür; Username, Password alanları ve Login butonu mevcut
-  2. Username alanına standard_user, Password alanına secret_sauce yaz
+  2. Username alanına standard_user, Password alanına <şifre> yaz
     - expect: Alanlar doldurulur
   3. Login butonuna tıkla
     - expect: URL https://www.saucedemo.com/inventory.html olur
@@ -30,7 +30,7 @@ https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet 
 **File:** `tests/login/other-valid-users.spec.ts`
 
 **Steps:**
-  1. Her kullanıcı için (problem_user, performance_glitch_user, error_user, visual_user) ayrı temiz oturumda secret_sauce şifresiyle giriş yap
+  1. Her kullanıcı için (problem_user, performance_glitch_user, error_user, visual_user) ayrı temiz oturumda <şifre> şifresiyle giriş yap
     - expect: Her biri /inventory.html sayfasına yönlendirilir (performance_glitch_user için yönlendirme gecikebilir, bekleme süresi artırılmalı)
     - expect: Ürün listesi yüklenir
 
@@ -39,7 +39,7 @@ https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet 
 **File:** `tests/login/locked-out-user.spec.ts`
 
 **Steps:**
-  1. Login sayfasını aç; Username: locked_out_user, Password: secret_sauce gir; Login'e tıkla
+  1. Login sayfasını aç; Username: locked_out_user, Password: <şifre> gir; Login'e tıkla
     - expect: URL / olarak kalır
     - expect: Hata: 'Epic sadface: Sorry, this user has been locked out.' görünür
     - expect: Kullanıcı inventory sayfasına geçmez
@@ -59,7 +59,7 @@ https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet 
 **File:** `tests/login/invalid-username.spec.ts`
 
 **Steps:**
-  1. Username: nonexistent_user, Password: secret_sauce gir; Login'e tıkla
+  1. Username: nonexistent_user, Password: <şifre> gir; Login'e tıkla
     - expect: Hata: 'Epic sadface: Username and password do not match any user in this service'
   2. Username: STANDARD_USER (büyük harf) ile dene
     - expect: Kullanıcı adı büyük/küçük harfe duyarlıdır; aynı hata mesajı görünür
@@ -71,7 +71,7 @@ https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet 
 **Steps:**
   1. Alanları boş bırakıp Login'e tıkla
     - expect: Hata: 'Epic sadface: Username is required'
-  2. Sadece Password alanına secret_sauce yaz; Login'e tıkla
+  2. Sadece Password alanına <şifre> yaz; Login'e tıkla
     - expect: Aynı hata: 'Epic sadface: Username is required'
 
 #### 1.7. Boş şifre
@@ -118,10 +118,11 @@ https://www.saucedemo.com (Swag Labs) uygulaması için Giriş (Login) ve Sepet 
 
 **Steps:**
   1. Temiz oturumda https://www.saucedemo.com/inventory.html adresine git
-    - expect: Login sayfasına yönlendirilir (URL inventory.html olarak kalsa da login formu gösterilir)
+    - expect: Login sayfasına yönlendirilir: URL https://www.saucedemo.com/ olur ve login formu görünür
     - expect: Hata: "Epic sadface: You can only access '/inventory.html' when you are logged in."
   2. Aynı şekilde /cart.html adresini dene
-    - expect: Login sayfasına yönlendirilir
+    - expect: URL https://www.saucedemo.com/ olur ve login formu görünür
+    - expect: Hata: "Epic sadface: You can only access '/cart.html' when you are logged in."
 
 ### 2. Sepet (Cart) Akışları
 

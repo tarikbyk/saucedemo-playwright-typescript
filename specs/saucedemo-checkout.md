@@ -2,20 +2,20 @@
 
 ## Application Overview
 
-https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışları için test planı. Giriş/Sepet senaryoları specs/saucedemo-login-and-cart.md dosyasında olduğundan burada tekrarlanmaz (checkout-step-one'a ulaşma, First Name / Last Name zorunlu alan hataları, step one'dan Cancel ile sepete dönüş, boş sepetle Checkout'un engellenmemesi). Tüm senaryolar temiz başlangıç durumunu varsayar (yeni tarayıcı oturumu, localStorage boş, sepet boş). Kullanıcı: standard_user / secret_sauce (herkese açık demo bilgileri). Seçiciler: [data-test="firstName"], [data-test="lastName"], [data-test="postalCode"], [data-test="continue"], [data-test="cancel"], [data-test="error"], [data-test="error-button"], [data-test="finish"], [data-test="back-to-products"], [data-test="generate-pdf-order"], .title, .cart_item, .inventory_item_name, .inventory_item_price, .cart_quantity, .summary_subtotal_label, .summary_tax_label, .summary_total_label, .shopping_cart_badge, #react-burger-menu-btn, #reset_sidebar_link, #logout_sidebar_link. Sayfalar: /checkout-step-one.html (başlık 'Checkout: Your Information'), /checkout-step-two.html (başlık 'Checkout: Overview'), /checkout-complete.html (başlık 'Checkout: Complete!'). Fiyatlar: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. GÖZLEMLENEN VERGİ ORANI: %8 (Tax = Item total x 0.08, en yakın kuruşa yuvarlanır; 6 farklı sepet bileşiminde doğrulandı). Önemli not: Site bir SPA'dır; URL yeni sayfa render edilmeden önce değişir, bu yüzden beklentilerde yeni sayfayı kanıtlayan bir öğe (ör. .title metni veya [data-test="finish"]) beklenmelidir. Keşif notları (canlı doğrulandı, 2026-12-21): form doğrulaması yalnızca boş alanları yakalar (boşluk, özel karakter, 300 karakter, rakam vb. kabul edilir); checkout-step-two ve checkout-complete adresleri giriş yapılmış kullanıcıda adım atlanarak doğrudan açılabilir; konsolda 'Permissions policy violation: unload is not allowed' ve events.backtrace.io 401 hataları görülür (işlevi etkilemiyor). Doğrulanmayan öğeler ilgili senaryolarda 'DOĞRULANMADI' olarak işaretlenmiştir.
+https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışları için test planı. Giriş/Sepet senaryoları specs/saucedemo-login-and-cart.md dosyasında olduğundan burada tekrarlanmaz (checkout-step-one'a ulaşma, First Name / Last Name zorunlu alan hataları, step one'dan Cancel ile sepete dönüş, boş sepetle Checkout'un engellenmemesi). Tüm senaryolar temiz başlangıç durumunu varsayar (yeni tarayıcı oturumu, localStorage boş, sepet boş). Kullanıcı: standard_user / <şifre> (herkese açık demo bilgileri). Seçiciler: [data-test="firstName"], [data-test="lastName"], [data-test="postalCode"], [data-test="continue"], [data-test="cancel"], [data-test="error"], [data-test="error-button"], [data-test="finish"], [data-test="back-to-products"], [data-test="generate-pdf-order"], .title, .cart_item, .inventory_item_name, .inventory_item_price, .cart_quantity, .summary_subtotal_label, .summary_tax_label, .summary_total_label, .shopping_cart_badge, #react-burger-menu-btn, #reset_sidebar_link, #logout_sidebar_link. Sayfalar: /checkout-step-one.html (başlık 'Checkout: Your Information'), /checkout-step-two.html (başlık 'Checkout: Overview'), /checkout-complete.html (başlık 'Checkout: Complete!'). Fiyatlar: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. GÖZLEMLENEN VERGİ ORANI: %8 (Tax = Item total x 0.08, en yakın kuruşa yuvarlanır; 6 farklı sepet bileşiminde doğrulandı). Önemli not: Site bir SPA'dır; URL yeni sayfa render edilmeden önce değişir, bu yüzden beklentilerde yeni sayfayı kanıtlayan bir öğe (ör. .title metni veya [data-test="finish"]) beklenmelidir. Keşif notları (canlı doğrulandı, 2026-12-21): form doğrulaması yalnızca boş alanları yakalar (boşluk, özel karakter, 300 karakter, rakam vb. kabul edilir); checkout-step-two ve checkout-complete adresleri giriş yapılmış kullanıcıda adım atlanarak doğrudan açılabilir; konsolda 'Permissions policy violation: unload is not allowed' ve events.backtrace.io 401 hataları görülür (işlevi etkilemiyor). Doğrulanmayan öğeler ilgili senaryolarda 'DOĞRULANMADI' olarak işaretlenmiştir.
 
 ## Test Scenarios
 
-### 1. 3. Ödeme (Checkout) Akışları
+### 3. Ödeme (Checkout) Akışları
 
 **Seed:** `tests/seed.spec.ts`
 
-#### 1.1. 3.1. Tek ürünle tam sipariş akışı (happy path)
+#### 3.1. Tek ürünle tam sipariş akışı (happy path)
 
 **File:** `tests/checkout/complete-order.spec.ts`
 
 **Steps:**
-  1. standard_user / secret_sauce ile giriş yap; Sauce Labs Backpack için 'Add to cart'e tıkla; sepet ikonuna tıkla; 'Checkout'a tıkla. Başlangıç: sepet boş.
+  1. standard_user / <şifre> ile giriş yap; Sauce Labs Backpack için 'Add to cart'e tıkla; sepet ikonuna tıkla; 'Checkout'a tıkla. Başlangıç: sepet boş.
     - expect: /checkout-step-one.html açılır; .title 'Checkout: Your Information'; placeholder'lar 'First Name', 'Last Name', 'Zip/Postal Code'
     - expect: Sepet rozeti '1'
   2. First Name: Ali, Last Name: Veli, Zip/Postal Code: 12345 gir; 'Continue'a tıkla
@@ -33,7 +33,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
     - expect: URL /inventory.html; ürün listesi görünür
     - expect: 6 ürünün tamamında buton 'Add to cart'; sepet rozeti yok
 
-#### 1.2. 3.2. Postal Code zorunlu alan hatası ve hatayı X ile kapatma
+#### 3.2. Postal Code zorunlu alan hatası ve hatayı X ile kapatma
 
 **File:** `tests/checkout/postal-code-required.spec.ts`
 
@@ -50,7 +50,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
   4. Postal Code'a 12345 yaz; 'Continue'a tıkla
     - expect: /checkout-step-two.html ve .title 'Checkout: Overview' görünür
 
-#### 1.3. 3.3. Overview (step two) içeriği ve vergi/toplam hesabı
+#### 3.3. Overview (step two) içeriği ve vergi/toplam hesabı
 
 **File:** `tests/checkout/overview-contents-and-math.spec.ts`
 
@@ -69,7 +69,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
     - expect: Total = Item total + Tax
     - expect: Payment Information: 'SauceCard #31337'; Shipping Information: 'Free Pony Express Delivery!' tüm durumlarda aynıdır
 
-#### 1.4. 3.4. Step two'da Cancel
+#### 3.4. Step two'da Cancel
 
 **File:** `tests/checkout/cancel-step-two.spec.ts`
 
@@ -81,7 +81,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
   2. Sepet ikonuna tıkla
     - expect: Bike Light sepette durur (DOĞRULANMADI: sepet sayfasında satırın görünürlüğü yalnızca rozet ve buton durumu üzerinden dolaylı doğrulandı)
 
-#### 1.5. 3.5. Birden fazla ürünle sipariş tamamlama
+#### 3.5. Birden fazla ürünle sipariş tamamlama
 
 **File:** `tests/checkout/multiple-items-order.spec.ts`
 
@@ -94,7 +94,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
     - expect: Rozet kalkar
     - expect: 'Back Home' sonrası tüm butonlar 'Add to cart'
 
-#### 1.6. 3.6. Boşluk ve özel karakterli form girdileri (sitenin kabul ettiği davranış)
+#### 3.6. Boşluk ve özel karakterli form girdileri (sitenin kabul ettiği davranış)
 
 **File:** `tests/checkout/form-input-variations.spec.ts`
 
@@ -104,7 +104,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
     - expect: Yalnızca tamamen boş alanlar hata verir (boşluk-only geçerli sayılır: olası doğrulama eksikliği)
     - expect: Script içeren girdi çalıştırılmaz (alert/diyalog görülmedi); step two'da girilen ad bilgileri gösterilmez, bu yüzden çıktı kaçışı DOĞRULANMADI
 
-#### 1.7. 3.7. Giriş yapmadan checkout sayfalarına doğrudan erişim (negatif)
+#### 3.7. Giriş yapmadan checkout sayfalarına doğrudan erişim (negatif)
 
 **File:** `tests/checkout/direct-access-unauthenticated.spec.ts`
 
@@ -114,7 +114,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
     - expect: Hata: "Epic sadface: You can only access '/checkout-step-one.html' when you are logged in." (step-two ve complete için dosya adı ilgili sayfa olur)
     - expect: Checkout içeriği gösterilmez
 
-#### 1.8. 3.8. Girişli kullanıcıda adımları atlayarak doğrudan erişim
+#### 3.8. Girişli kullanıcıda adımları atlayarak doğrudan erişim
 
 **File:** `tests/checkout/direct-access-skip-steps.spec.ts`
 
@@ -129,12 +129,12 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
     - expect: step-two ürünleri ve toplamları gösterir; complete sayfası açılır
     - expect: GÖZLEM: complete sayfasına doğrudan gidildiğinde sepet temizlenmez, rozet '6' kalır
 
-#### 1.9. 3.9. problem_user ile checkout (belgelenmiş hata davranışı)
+#### 3.9. problem_user ile checkout (belgelenmiş hata davranışı)
 
 **File:** `tests/checkout/problem-user-checkout.spec.ts`
 
 **Steps:**
-  1. Local storage temizlenmiş oturumda problem_user / secret_sauce ile giriş yap; Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Test.allTheThings() T-Shirt (Red) için sırayla 'Add to cart'e tıkla
+  1. Local storage temizlenmiş oturumda problem_user / <şifre> ile giriş yap; Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Test.allTheThings() T-Shirt (Red) için sırayla 'Add to cart'e tıkla
     - expect: GÖZLEM: Backpack, Bike Light ve Onesie 'Remove' olur; Bolt T-Shirt, Fleece Jacket ve Test.allTheThings() T-Shirt (Red) için buton 'Add to cart' olarak kalır; rozet '3'
     - expect: Sepet sayfasının içeriği tutarsız gözlendi: bir çalıştırmada 6 satır (rozet 3), başka bir çalıştırmada (Backpack + Fleece Jacket denemesi) yalnızca Backpack satırı; tutarsızlık DOĞRULANMADI/kesinleşmedi
   2. Checkout'a tıkla; First Name: Ali yaz, sonra Last Name: Veli, Postal Code: 12345 yaz
@@ -142,12 +142,12 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
   3. 'Continue'a tıkla
     - expect: GÖZLEM: URL /checkout-step-one.html kalır; hata 'Error: Last Name is required'; Last Name alanı doldurulamadığı için problem_user checkout'u tamamlayamaz
 
-#### 1.10. 3.10. error_user ile checkout (belgelenmiş hata davranışı)
+#### 3.10. error_user ile checkout (belgelenmiş hata davranışı)
 
 **File:** `tests/checkout/error-user-checkout.spec.ts`
 
 **Steps:**
-  1. Local storage temizlenmiş oturumda error_user / secret_sauce ile giriş yap; 6 ürün için 'Add to cart'e tıkla
+  1. Local storage temizlenmiş oturumda error_user / <şifre> ile giriş yap; 6 ürün için 'Add to cart'e tıkla
     - expect: GÖZLEM: Backpack, Bike Light, Onesie 'Remove' olur; Bolt T-Shirt, Fleece Jacket, Test.allTheThings() T-Shirt (Red) 'Add to cart' kalır; rozet '3'; sepette Backpack, Bike Light, Onesie
   2. Checkout'a tıkla; First Name Ali, Last Name Veli, Postal Code 12345 yaz
     - expect: GÖZLEM (hata): Last Name alanı boş kalır (değer 'Veli' kabul edilmez); First Name 'Ali', Postal Code '12345'
@@ -156,7 +156,7 @@ https://www.saucedemo.com (Swag Labs) uygulamasının Ödeme (Checkout) akışla
   4. 'Finish'e tıkla
     - expect: GÖZLEM (hata): URL /checkout-step-two.html ve 'Checkout: Overview' olarak kalır; sayfada hata mesajı görünmez; sipariş tamamlanamaz (konsolda ek hatalar kaydedildi, içerikleri DOĞRULANMADI)
 
-#### 1.11. 3.11. Complete sayfasından tarayıcı Geri (Back) / İleri davranışı
+#### 3.11. Complete sayfasından tarayıcı Geri (Back) / İleri davranışı
 
 **File:** `tests/checkout/browser-back-from-complete.spec.ts`
 

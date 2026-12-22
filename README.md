@@ -16,11 +16,13 @@ Gereksinim: Node.js (LTS) ve npm.
 ```bash
 npm ci
 npx playwright install          # tarayıcılar (Linux'ta: npx playwright install --with-deps)
-cp .env.example .env            # sonra .env içindeki değerleri doldurun
+cp .env.example .env            # sonra SAUCE_PASSWORD'u doldurun (aşağıya bakın)
+npm test                        # tip kontrolü + testler
 ```
 
-`.env` dosyası saucedemo kullanıcılarını ve şifreyi tutar; değerler saucedemo.com giriş sayfasında herkese açık
-olarak yazılıdır. `.env` git'e eklenmez; eksik bir değişken olursa testler başlamadan açıklayıcı bir hatayla durur.
+`.env` dosyası saucedemo kullanıcılarını ve şifreyi tutar. `.env.example`'da kullanıcı adları dolu gelir, yalnızca
+`SAUCE_PASSWORD` boştur: [saucedemo.com](https://www.saucedemo.com) giriş sayfasında yazan şifreyi buraya yazın.
+`.env` git'e eklenmez; eksik bir değişken olursa testler başlamadan açıklayıcı bir hatayla durur.
 Testleri başka bir ortama yöneltmek için `.env`'de `BASE_URL` tanımlanabilir (varsayılan `https://www.saucedemo.com`).
 
 ## Testleri çalıştırma
@@ -48,7 +50,7 @@ pages/       Page Object'ler: seçiciler ve sayfa davranışları (sitenin bilin
 fixtures/    Playwright fixture'ları: Page Object'ler, loggedIn, test.use({ user })
 tests/       login/, cart/, checkout/ — her senaryo ayrı bir dosya; seed.spec.ts agent'ların başlangıç testi
 specs/       Test planları (senaryolar, adımlar, beklenen sonuçlar)
-.claude/     Claude Code skill'leri (ticket akışı) ve agent'ları (qa-reviewer, Playwright planner/generator/healer)
+.claude/     Claude Code skill'leri (ticket akışı, playwright-cli) ve agent'ları (qa-reviewer, Playwright planner/generator/healer)
 .github/     CI workflow'u, PR şablonu, Copilot agent'ları
 ```
 
@@ -79,7 +81,7 @@ trace'ler koşunun artifact'larından indirilebilir. Kullanıcı bilgileri repo 
 
 ## Süreç
 
-- Jira: QA projesi (Epic'ler: Framework ve Süreç, Login, Cart, Checkout testleri; site hataları Bug olarak)
+- Jira: [QA projesi](https://tarikbuyuk.atlassian.net/jira/software/projects/QA/boards/2) (Epic'ler: Framework ve Süreç, Login, Cart, Checkout testleri; site hataları Bug olarak)
 - Akış: ticket → branch → PR → review → squash merge → Done ([CONTRIBUTING.md](CONTRIBUTING.md))
 - Review'lar ikinci bir GitHub hesabıyla, Claude Code'un `qa-reviewer` agent'ı tarafından yazılır ve bu her
   review'un başında belirtilir.
