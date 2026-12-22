@@ -30,3 +30,12 @@ export const TAX_RATE = 0.08;
 
 // 2999 -> "$29.99"
 export const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
+// Bir siparişin özet sayfasında görünmesi beklenen tutarlar, sitedeki biçimde:
+// orderTotals([PRODUCTS.backpack]) -> { subtotal: '$29.99', tax: '$2.40', total: '$32.39' }.
+// Vergi sente yuvarlanır (29.99 × 0.08 = 2.3992 -> 2.40).
+export function orderTotals(products: readonly Product[]) {
+  const subtotalCents = products.reduce((sum, product) => sum + product.priceCents, 0);
+  const taxCents = Math.round(subtotalCents * TAX_RATE);
+  return { subtotal: money(subtotalCents), tax: money(taxCents), total: money(subtotalCents + taxCents) };
+}
