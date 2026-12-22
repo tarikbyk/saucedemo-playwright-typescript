@@ -41,7 +41,9 @@ export const test = base.extend<Pages & Options & LoggedIn>({
   checkoutCompletePage: async ({ page }, use) => use(new CheckoutCompletePage(page)),
 
   loggedIn: async ({ loginPage, inventoryPage, user }, use) => {
-    await loginPage.loginAs(user);
+    // performance_glitch_user girişte kasıtlı olarak birkaç saniye bekletir.
+    const options = user === USERS.performanceGlitch ? { timeout: 30000 } : {};
+    await loginPage.loginAs(user, options);
     await use(inventoryPage);
   },
 });
