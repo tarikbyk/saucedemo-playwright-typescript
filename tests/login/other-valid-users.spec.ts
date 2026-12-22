@@ -12,11 +12,11 @@ test.describe('Giriş (Login) Akışları', () => {
   for (const user of users) {
     test.describe(() => {
       test.use({ user });
+      // performance_glitch_user girişte kasıtlı olarak bekletir: loggedIn 30 sn'ye kadar bekler, test süresi de
+      // üçe katlanır. Describe düzeyinde çağrılır ki fixture kurulumu da (gövdeden önce koşar) kapsansın.
+      test.slow(user === USERS.performanceGlitch, 'performance_glitch_user girişte kasıtlı olarak bekletir');
 
       test(`Diğer geçerli kullanıcılarla giriş: ${user}`, async ({ loggedIn: inventoryPage }) => {
-        // performance_glitch_user girişte kasıtlı olarak bekletir (loggedIn 30 sn bekler); test süresi de uzatılır
-        if (user === USERS.performanceGlitch) test.slow();
-
         // 1. <şifre> ile giriş yap (loggedIn fixture'ı: /inventory.html ve 'Products' doğrulanır)
         await expect(inventoryPage.items).toHaveCount(ALL_PRODUCTS.length);
       });
