@@ -29,7 +29,9 @@ test.describe('Ödeme (Checkout) Akışları', () => {
 
       await expect(checkoutOverviewPage.items).toHaveCount(c.items.length);
       await expect(checkoutOverviewPage.quantities).toHaveText(c.items.map(() => '1'));
-      await expect(checkoutOverviewPage.itemDescriptions).toHaveCount(c.items.length);
+      await expect(checkoutOverviewPage.itemNames).toHaveText(c.items.map((p) => p.name));
+      // Her satırın açıklaması boş değil
+      await expect(checkoutOverviewPage.itemDescriptions).toHaveText(c.items.map(() => /\S/));
       await expect(checkoutOverviewPage.itemPrices).toHaveText(c.items.map((p) => money(p.priceCents)));
 
       // Planın tablosundaki somut değerler: orderTotals'tan bağımsız çapa (hesap yardımcısı yanlışlansa da yakalanır)
