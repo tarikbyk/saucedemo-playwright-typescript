@@ -16,6 +16,7 @@ test.describe('Giriş (Login) Akışları', () => {
     await expect(loginPage.error).toBeVisible();
     await expect(loginPage.errorButton).toBeVisible();
     await expect(loginPage.username).toHaveClass(ERROR_CLASS);
+    await expect(loginPage.password).toHaveClass(ERROR_CLASS);
 
     // 2. X butonuna tıkla
     await loginPage.errorButton.click();
