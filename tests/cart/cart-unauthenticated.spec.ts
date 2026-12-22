@@ -8,7 +8,7 @@ test.describe('Sepet (Cart) Akışları', () => {
     // 1. Temiz oturumda /cart.html adresine git
     await cartPage.goto();
     await loginPage.expectLoginRequiredFor('/cart.html');
-    await expect(cartPage.items).toHaveCount(0);
+    // Sepet sayfası hiç çizilmez (cart-list kabı boş sepette de çizilirdi)
     await expect(cartPage.list).toHaveCount(0);
   });
 });
