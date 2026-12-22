@@ -61,6 +61,19 @@ export class BasePage {
     await expect(item).toBeVisible({ timeout: 2000 });
   }
 
+  // Menünün gerçekten açık olduğunu doğrular. Kapalı menünün öğeleri ekran dışında durduğu halde "görünür"
+  // sayılabildiği için toBeVisible yetmez; iki kontrol birlikte gerekir:
+  // - aria-hidden="false": kapanma animasyonu sırasında öğeler (Firefox/WebKit'te) hâlâ görüntü alanında olduğundan
+  //   bu durumu yalnızca aria-hidden yakalar.
+  // - öğelerin tamamen görüntü alanında olması (ratio: 1): menü hiç açılmamışsa ya da açılış animasyonu yarıda
+  //   kaldıysa yakalar; oran > 0 açılış animasyonunun ortasında da geçerdi.
+  async expectMenuOpen() {
+    await expect(this.menu).toHaveAttribute('aria-hidden', 'false');
+    for (const item of [this.allItemsLink, this.dynamicCatalogLink, this.aboutLink, this.logoutLink, this.resetAppStateLink]) {
+      await expect(item).toBeInViewport({ ratio: 1 });
+    }
+  }
+
   // Menüden bir öğeye tıklar. Sayfa geçişinden hemen sonra site sayfayı bir kez daha çizip
   // açılan menüyü kapatabiliyor (Firefox'ta gözlendi); o durumda menü yeniden açılıp tekrar tıklanır.
   async clickMenuItem(item: Locator) {
