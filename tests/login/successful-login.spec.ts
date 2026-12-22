@@ -3,6 +3,7 @@
 
 import { test, expect } from '../../fixtures';
 import { USERS, PASSWORD } from '../../data/users';
+import { ALL_PRODUCTS } from '../../data/products';
 
 test.describe('Giriş (Login) Akışları', () => {
   test('Başarılı giriş (standard_user)', async ({ loginPage, inventoryPage }) => {
@@ -16,12 +17,13 @@ test.describe('Giriş (Login) Akışları', () => {
     await loginPage.username.fill(USERS.standard);
     await loginPage.password.fill(PASSWORD);
     await expect(loginPage.username).toHaveValue(USERS.standard);
-    await expect(loginPage.password).toHaveValue(PASSWORD);
+    // Şifre değeri karşılaştırılmaz: hata durumunda rapora/loga yazılmasın
+    await expect(loginPage.password).not.toBeEmpty();
 
     // 3. Login butonuna tıkla
     await loginPage.loginButton.click();
     await inventoryPage.expectLoaded();
-    await expect(inventoryPage.items).toHaveCount(6);
+    await expect(inventoryPage.items).toHaveCount(ALL_PRODUCTS.length);
     await expect(loginPage.error).toHaveCount(0);
     await inventoryPage.expectCartCount(0);
   });
