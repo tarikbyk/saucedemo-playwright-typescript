@@ -72,7 +72,8 @@ Bu yüzden PR başlığı da bu biçime uymak zorundadır; açıklama da şablon
 
 - En az 1 onay; onaydan sonra yeni push gelirse onay düşer ve son push tekrar onaylanmalıdır.
 - Tüm review yorumları (conversation) çözülmüş olmalı.
-- CI (GitHub Actions) yeşil olmalı. *(CI, QA-11 ile eklenir.)*
+- CI (GitHub Actions, `test (chromium)` kontrolü) yeşil olmalı: PR'da tip kontrolü + chromium testleri çalışır;
+  main'e merge sonrası ve elle tetiklemede 3 tarayıcı. HTML rapor ve (hata durumunda) trace'ler artifact olarak indirilebilir.
 - Force push ve `main` silme kapalı; kurallar admin için de geçerli.
 
 ## Framework kuralları (review'da kontrol edilir)
