@@ -23,7 +23,7 @@ test.describe('Giriş (Login) Akışları', () => {
 
     // 4. Tarayıcıda geri (back) git
     await inventoryPage.page.goBack();
-    await loginPage.expectError("Epic sadface: You can only access '/inventory.html' when you are logged in.");
+    await loginPage.expectLoginRequiredFor('/inventory.html');
     await expect(inventoryPage.items).toHaveCount(0);
   });
 });
