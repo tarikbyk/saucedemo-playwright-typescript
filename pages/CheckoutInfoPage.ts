@@ -39,7 +39,7 @@ export class CheckoutInfoPage extends BasePage {
   }
 
   // Alanı doldurur ve değerin gerçekten yazıldığını görene kadar tekrar dener.
-  async fillAndVerify(field: Locator, value: string) {
+  private async fillAndVerify(field: Locator, value: string) {
     await expect(async () => {
       await field.fill(value);
       await expect(field).toHaveValue(value, { timeout: 1000 });

@@ -1,5 +1,4 @@
 import { expect, Locator, Page } from '@playwright/test';
-import { LoginPage } from './LoginPage';
 
 // Giriş yapıldıktan sonraki tüm sayfalarda ortak olan üst bar: başlık, sepet ikonu, burger menü.
 export class BasePage {
@@ -61,7 +60,10 @@ export class BasePage {
 
   async logout() {
     await this.clickMenuItem(this.logoutLink);
-    await new LoginPage(this.page).expectOnLoginPage();
+    // LoginPage burada kullanılmaz: LoginPage → InventoryPage → BasePage zinciriyle döngüsel import oluşur
+    // ve yükleme sırasına göre "Class extends value undefined" hatası verir.
+    await expect(this.page).toHaveURL('/');
+    await expect(this.page.locator('[data-test="login-button"]')).toBeVisible();
   }
 
   async resetAppState() {
