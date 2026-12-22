@@ -1,6 +1,11 @@
 // Ürün kataloğu. slug, sitedeki data-test değerlerinde kullanılır
 // (ör. add-to-cart-sauce-labs-backpack); id, ürün detay sayfasının adresindeki numaradır.
-export type Product = { name: string; slug: string; id: number; priceCents: number };
+export type Product = {
+  readonly name: string;
+  readonly slug: string;
+  readonly id: number;
+  readonly priceCents: number;
+};
 
 export const PRODUCTS = {
   backpack: { name: 'Sauce Labs Backpack', slug: 'sauce-labs-backpack', id: 4, priceCents: 2999 },
@@ -9,10 +14,10 @@ export const PRODUCTS = {
   fleeceJacket: { name: 'Sauce Labs Fleece Jacket', slug: 'sauce-labs-fleece-jacket', id: 5, priceCents: 4999 },
   onesie: { name: 'Sauce Labs Onesie', slug: 'sauce-labs-onesie', id: 2, priceCents: 799 },
   redTShirt: { name: 'Test.allTheThings() T-Shirt (Red)', slug: 'test.allthethings()-t-shirt-(red)', id: 3, priceCents: 1599 },
-} satisfies Record<string, Product>;
+} as const satisfies Record<string, Product>;
 
 // Envanter sayfasındaki sırayla (Name A to Z) tüm ürünler.
-export const ALL_PRODUCTS: Product[] = [
+export const ALL_PRODUCTS: readonly Product[] = [
   PRODUCTS.backpack,
   PRODUCTS.bikeLight,
   PRODUCTS.boltTShirt,
