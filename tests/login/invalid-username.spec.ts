@@ -1,7 +1,7 @@
 // spec: specs/saucedemo-login-and-cart.md
 // seed: tests/seed.spec.ts
 
-import { test } from '../../fixtures';
+import { test, expect } from '../../fixtures';
 import { USERS } from '../../data/users';
 
 test.describe('Giriş (Login) Akışları', () => {
@@ -14,6 +14,9 @@ test.describe('Giriş (Login) Akışları', () => {
     await loginPage.expectError(errorText);
 
     // 2. Username: STANDARD_USER (büyük harf) ile dene
+    // Önceki hata ekranda kalır; yeni denemenin hatası ayırt edilebilsin diye önce kapatılır
+    await loginPage.errorButton.click();
+    await expect(loginPage.error).toHaveCount(0);
     await loginPage.login(USERS.standard.toUpperCase());
     await loginPage.expectError(errorText);
     await loginPage.expectOnLoginPage();
