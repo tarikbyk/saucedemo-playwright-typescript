@@ -4,10 +4,17 @@
 import { test, expect } from '../../fixtures';
 
 test.describe('Ödeme (Checkout) Akışları', () => {
-  test('Giriş yapmadan checkout sayfalarına doğrudan erişim (negatif)', async ({ page, loginPage, checkoutOverviewPage }) => {
+  test('Giriş yapmadan checkout sayfalarına doğrudan erişim (negatif)', async ({
+    loginPage, checkoutInfoPage, checkoutOverviewPage, checkoutCompletePage,
+  }) => {
+    const pages = [
+      { path: '/checkout-step-one.html', open: () => checkoutInfoPage.goto() },
+      { path: '/checkout-step-two.html', open: () => checkoutOverviewPage.goto() },
+      { path: '/checkout-complete.html', open: () => checkoutCompletePage.goto() },
+    ];
     // 1. Temiz oturumda sırayla üç checkout adresine git
-    for (const path of ['/checkout-step-one.html', '/checkout-step-two.html', '/checkout-complete.html']) {
-      await page.goto(path);
+    for (const { path, open } of pages) {
+      await open();
       await loginPage.expectLoginRequiredFor(path);
       // Checkout sayfalarının hiçbir öğesi gösterilmez
       await expect(checkoutOverviewPage.title).toHaveCount(0);
