@@ -19,10 +19,10 @@ test.describe('Sepet (Cart) Akışları', () => {
     await expect(inventoryPage.removeButton(bikeLight)).toBeVisible();
     await expect(inventoryPage.removeButton(onesie)).toBeVisible();
 
-    // 2. Tüm 6 ürünü ekle
+    // 2. Kalan ürünleri de ekle (tüm katalog)
     await inventoryPage.add(boltTShirt, fleeceJacket, redTShirt);
     await expect(inventoryPage.items).toHaveCount(ALL_PRODUCTS.length);
     await expect(inventoryPage.itemButtons).toHaveText(Array(ALL_PRODUCTS.length).fill('Remove'));
-    await inventoryPage.expectCartCount(6);
+    await inventoryPage.expectCartCount(ALL_PRODUCTS.length);
   });
 });
