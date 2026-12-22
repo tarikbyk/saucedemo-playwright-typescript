@@ -30,7 +30,8 @@ kapsamaz. Emin değilsen sor.
 3. **Yerel temizlik:**
    ```bash
    git switch main && git pull --ff-only
-   git branch -d <branch>   # uzak branch GitHub'da otomatik silinir
+   git branch --list <branch>   # gh merge --delete-branch yerel branch'i genelde siler;
+   git branch -D <branch>       # hâlâ duruyorsa sil (squash sonrası -d reddeder)
    git fetch --prune
    ```
 4. **Jira:**

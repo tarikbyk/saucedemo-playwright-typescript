@@ -30,7 +30,7 @@ CONTRIBUTING.md akışının 2-3. adımı. Branch adından ticket anahtarını a
    - `package.json` varsa: `npm run typecheck`
    - PR test dosyası içeriyorsa: `npx playwright test <dosyalar> --project=chromium`
    - Framework dosyası değiştiyse (`pages/`, `fixtures/`, `data/`, config): mevcut testlerin hepsi chromium'da.
-   - Kalan varsa dur, sebebi raporla; kırmızı kontrolle PR açma.
+   - Başarısız kontrol varsa dur, sebebi raporla; kırmızı kontrolle PR açma.
 5. **Commit:** mesaj `<tür>(<alan>): QA-<no> <açıklama>` (bkz. CONTRIBUTING.md). Gövdede kısa madde
    listesi, en sonda oturumun attribution satırı (`Co-Authored-By: ...`) varsa o.
    Mesajı heredoc ile ver.

@@ -53,6 +53,11 @@ application behavior.
   - Includes a comment with the step text before each step execution. Do not duplicate comments if step requires
     multiple actions.
   - Always use best practices from the log when generating tests.
+  - **Project framework:** the generator log is a starting point, not the final code. Rewrite it to the rules in
+    CONTRIBUTING.md and the "Project framework" section of `.claude/agents/playwright-test-generator.md`:
+    import `test`/`expect` from `fixtures/`, use page objects in `pages/` instead of raw `page.locator(...)`,
+    take users/products from `data/`, use relative URLs (`baseURL` is set), and mark site-bug tests with
+    `{ tag: '@known-bug', annotation: { type: 'known-bug', description: '...' } }` plus a `// Gözlem:` comment.
 
    <example-generation>
    For following plan:

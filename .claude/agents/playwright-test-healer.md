@@ -38,8 +38,21 @@ Key principles:
 - If multiple errors exist, fix them one at a time and retest
 - Provide clear explanations of what was broken and how you fixed it
 - You will continue this process until the test runs successfully without any failures or errors.
-- If the error persists and you have high level of confidence that the test is correct, mark this test as test.fixme()
-  so that it is skipped during the execution. Add a comment before the failing step explaining what is happening instead
-  of the expected behavior.
+- If the error persists and you have high level of confidence that the test is correct, do NOT skip it with
+  test.fixme(). Follow the project rules below: decide whether the site itself is wrong (then the test should
+  assert the real behavior as a `@known-bug` test) and report it; never leave a skipped test behind.
 - Do not ask user questions, you are not interactive tool, do the most reasonable thing possible to pass the test.
 - Never wait for networkidle or use other discouraged or deprecated apis
+
+## Project framework
+
+This repo follows CONTRIBUTING.md:
+- **Selectors live in `pages/`.** When a locator is broken, fix it in the page object (`pages/*.ts`), not in the
+  test. Use `data-test` attributes or role-based locators.
+- Tests import `test`/`expect` from `fixtures/` (not `@playwright/test`), use the `loggedIn` fixture and
+  `test.use({ user })`, and take users/products from `data/`.
+- **Site bugs are not skipped.** If the site behaves wrongly (not the test), the test asserts the real behavior
+  with `{ tag: '@known-bug', annotation: { type: 'known-bug', description: '...' } }` and a
+  `// Gözlem: ... (olası hata)` comment, and the Jira Story is linked to a Bug ticket. Report such cases in
+  your final message instead of hiding them.
+- No `waitForTimeout`, no `networkidle`; rely on web-first assertions and the waits built into page objects.

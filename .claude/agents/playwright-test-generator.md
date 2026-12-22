@@ -60,9 +60,12 @@ Before generating, read these files once: `fixtures/index.ts`, every file in `pa
   - The burger menu is in the DOM while closed: use `openMenu()`, `logout()`, `resetAppState()`.
   - The checkout form sometimes drops the first value typed: use `checkoutInfoPage.fill({...})`.
 - **Missing locator or method**: you cannot edit `pages/`. Use `page.locator('[data-test="..."]')` in the test
-  for that one element, and list the suggested page-object addition in your final report.
-- **Known site bugs**: a test or step that asserts behavior the plan calls a bug/olası hata gets the tag
-  `{ tag: '@known-bug' }` on the test and a one-line `// Gözlem: ... (olası hata)` comment above the assertion.
+  for that one element, put a one-line reason comment above it (e.g. `// Page Object'te karşılığı yok: ...`),
+  and list the suggested page-object addition in your final report.
+- **Known site bugs**: a test or step that asserts behavior the plan calls a bug/olası hata gets
+  `{ tag: '@known-bug', annotation: { type: 'known-bug', description: '<observed bug>' } }` on the test and a
+  one-line `// Gözlem: ... (olası hata)` comment above the assertion. In your final report, note that the test's
+  Jira Story must be linked ("relates to") to a Bug ticket for that behavior.
 - Keep each test independent (its own login through the fixture; no shared state).
 - You cannot run tests. In your final report, list the files written, any page-object additions you suggest,
   and every place the live behavior differed from the plan.

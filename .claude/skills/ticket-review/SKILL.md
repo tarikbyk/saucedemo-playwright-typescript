@@ -39,11 +39,12 @@ CONTRIBUTING.md akışının 4. adımı. Argüman: PR numarası (yoksa mevcut br
    - Geçici JSON'u scratchpad'e yaz, repoya değil.
 5. **Jira:** yorum ekle: `Review: <ONAYLANDI | DEĞİŞİKLİK İSTENDİ> — <PR linki>` ve bulguların kısa listesi.
 6. **Rapor:** karar, bulgular (önem sırasıyla), sonraki adım:
-   - Onay → kullanıcıdan merge kararı iste; onay verirse `/ticket-close <no>`.
+   - Onay → merge kararı bu PR için ya da genel bir talimatla ("akışı otomatik ilerlet") verilmişse
+     `/ticket-close <no>`; verilmemişse kullanıcıdan merge kararı iste.
    - Değişiklik isteği → düzeltmeleri yap, push et, `/ticket-review <no>` tekrar.
 
 ## Kurallar
 
 - Bulgu yoksa uydurma; temiz PR'ı onayla. Bulgu varsa onaylama: gerçek bir şirket review'u gibi davran.
 - Kendi yazdığın kodu gözden geçirirken de aynı titizlik: "ben yazdım" gerekçesiyle bulgu atlanmaz.
-- Merge yapma; merge `/ticket-close` ile ve kullanıcının açık onayıyla yapılır.
+- Bu skill merge yapmaz; merge `/ticket-close` ile, o skill'in ön şartındaki merge kararıyla yapılır.
