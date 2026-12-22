@@ -42,8 +42,13 @@ kriterleri, CI durumu.
 - `waitForTimeout` / sabit bekleme yok; web-first assertion'lar
 - `test.only`, `test.skip` kalıntısı, `console.log` artığı yok
 - Testler bağımsız; paylaşılan durum yok
-- Site hatasını doğrulayan test: `@known-bug` etiketi, açıklamalı `annotation`, `// Gözlem: ... (olası hata)` notu;
-  test Story'sinin Jira'da ilgili Bug ticket'ına ("relates to") bağlı olduğunu kontrol et
+- Site hatasını doğrulayan test (CONTRIBUTING.md'deki known-bug kuralları): `@known-bug` etiketi, Bug anahtarlı
+  `annotation`, hatayı assert eden adımın üstünde `// Gözlem: ... (olası hata)`; etiketsiz testte assert edilmeyen
+  gözlem `// Not:` ile. Geçerli girdi/davranışa etiket verilmez (parametrik testlerde etiket yalnızca hatalı
+  girdilerde); hatadan bağımsız beklenen davranışlar etiketsiz ayrı testte (ön koşul doğrulamaları kalabilir).
+  Test Story'sinin Jira'da ilgili Bug ticket'ına ("relates to") bağlı olduğunu kontrol et
+- Assertion önceki adımdan ekranda kalan durumla geçmiyor (ör. aynı hata mesajı); negatif assertion'lardan önce
+  sayfanın yüklendiğini gösteren pozitif bir assertion (`expectLoaded()` vb.) var
 - Assertion'lar test planındaki (`specs/...`) beklenen sonuçlarla uyumlu; plandaki bir doğrulama eksikse belirt
 - TypeScript: `any` yok, kullanılmayan değişken yok, tip kontrolü hatasız
 
