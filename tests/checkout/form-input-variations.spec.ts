@@ -35,8 +35,9 @@ test.describe('Ödeme (Checkout) Akışları', () => {
       await cartPage.checkout();
       await checkoutInfoPage.fill(input);
       await checkoutInfoPage.continueButton.click();
-      // Girdi kabul edilir, hata çıkmaz ve step two açılır. Hatalı girdiler için:
-      // Gözlem: geçersiz girdi doğrulanmadan kabul edilir (olası hata; ayrıntı annotation'da)
+      // Girdi kabul edilir, hata çıkmaz ve step two açılır.
+      // Gözlem (yalnızca `bug` alanı olan, @known-bug etiketli girdiler): geçersiz girdi doğrulanmadan kabul edilir
+      // (olası hata; ayrıntı annotation'da). Geçerli girdi (Türkçe karakter) için bu beklenen davranıştır.
       await checkoutOverviewPage.expectLoaded();
       await expect(checkoutInfoPage.error).toHaveCount(0);
 

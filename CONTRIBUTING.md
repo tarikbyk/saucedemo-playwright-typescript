@@ -91,8 +91,14 @@ Bu yüzden PR başlığı da bu biçime uymak zorundadır; açıklama da şablon
 - `// Gözlem: ... (olası hata)` yalnızca `@known-bug` testlerinde, hatalı davranışı **assert eden** adımın üstünde
   kullanılır. Etiketsiz testlerde assert edilmeyen bir gözlem (ör. bir hatayı atlatmak için yapılan reload) `// Not:`
   ile yazılır ve ilgili Bug ticket'ına yorum olarak eklenir.
-- Aynı senaryoda beklenen ve hatalı davranışlar varsa iki teste ayrılır: beklenenler etiketsiz (`test:stable`'da da
-  koşar), hatalılar `@known-bug`. Böylece hata düzeltildiğinde beklenen davranışlar doğrulanmaya devam eder.
+  Parametrik testlerde (birden çok girdi aynı test gövdesini paylaşıyorsa) etiket yalnızca hatalı girdilere verilir
+  ve Gözlem notu hangi girdilere uygulandığını belirtir.
+- Aynı senaryoda hatadan bağımsız beklenen davranışlar varsa iki teste ayrılır: beklenenler etiketsiz
+  (`test:stable`'da da koşar), hatalılar `@known-bug`. Böylece hata düzeltildiğinde beklenen davranışlar doğrulanmaya
+  devam eder. Hatalı davranışa ulaşmak için gereken ön koşul doğrulamaları `@known-bug` testinde kalabilir.
+- Bir adımın sonucunu doğrulayan assertion, önceki adımdan ekranda kalan durumla geçmemelidir (ör. aynı hata mesajı
+  ikinci denemeden önce kapatılır). Negatif assertion'lardan (`toHaveCount(0)`, `toBeHidden`) önce sayfanın
+  yüklendiğini gösteren pozitif bir assertion bulunur (ör. `expectLoaded()`).
 - `.env` ve gizli bilgiler repoya girmez.
 
 ## Definition of Done
