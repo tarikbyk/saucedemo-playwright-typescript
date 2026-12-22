@@ -44,6 +44,11 @@ kriterleri, CI durumu.
 - Testler bağımsız; paylaşılan durum yok
 - Site hatasını doğrulayan test: `@known-bug` etiketi, açıklamalı `annotation`, `// Gözlem: ... (olası hata)` notu;
   test Story'sinin Jira'da ilgili Bug ticket'ına ("relates to") bağlı olduğunu kontrol et
+- `(olası hata)` işareti yalnızca `@known-bug` testlerinde, hatayı assert eden adımın üstünde; etiketsiz testte
+  assert edilmeyen gözlem `// Not:` ile. `@known-bug` etiketi hatalı olmayan (geçerli) davranışları kapsamıyor;
+  beklenen ve hatalı davranışlar aynı testteyse ayrılmasını iste
+- Önceki adımdan ekranda kalan durum sonraki assertion'ı her durumda geçirmiyor (sahte onay); negatif
+  assertion'lardan (`toHaveCount(0)`, `toBeHidden`) önce sayfanın çizildiğini gösteren bir çıpa var
 - Assertion'lar test planındaki (`specs/...`) beklenen sonuçlarla uyumlu; plandaki bir doğrulama eksikse belirt
 - TypeScript: `any` yok, kullanılmayan değişken yok, tip kontrolü hatasız
 

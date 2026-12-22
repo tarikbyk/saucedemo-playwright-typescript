@@ -27,7 +27,7 @@ test.describe('Sepet (Cart) Akışları', () => {
     // 4. Burger menüden 'Reset App State' seç: sepet temizlenir
     await cartPage.resetAppState();
     await cartPage.expectCartCount(0);
-    // Gözlem: sepet sayfasındaki ürün satırı yenilenene kadar bayat kalır (olası hata; QA-47 ile aynı sınıf).
+    // Not: sepet sayfasındaki ürün satırı yenilenene kadar bayat kalır (QA-47'ye yorum olarak eklendi).
     // Bu test beklenen davranışı (sepetin temizlenmesi) doğrular; bayat satır burada assert edilmez.
     await page.reload();
     await cartPage.expectLoaded();

@@ -87,6 +87,12 @@ Bu yüzden PR başlığı da bu biçime uymak zorundadır; açıklama da şablon
 - Her test bağımsızdır; testler arasında paylaşılan durum yoktur.
 - Sitenin hatalı davranışını doğrulayan test `@known-bug` etiketi ve açıklamalı `annotation` alır,
   ilgili adımın üstünde `// Gözlem: ... (olası hata)` notu bulunur ve Jira'da bir Bug ticket'ına bağlanır.
+  Annotation açıklaması Bug anahtarını içerir (ör. `(Bug: QA-47)`).
+- `// Gözlem: ... (olası hata)` yalnızca `@known-bug` testlerinde, hatalı davranışı **assert eden** adımın üstünde
+  kullanılır. Etiketsiz testlerde assert edilmeyen bir gözlem (ör. bir hatayı atlatmak için yapılan reload) `// Not:`
+  ile yazılır ve ilgili Bug ticket'ına yorum olarak eklenir.
+- Aynı senaryoda beklenen ve hatalı davranışlar varsa iki teste ayrılır: beklenenler etiketsiz (`test:stable`'da da
+  koşar), hatalılar `@known-bug`. Böylece hata düzeltildiğinde beklenen davranışlar doğrulanmaya devam eder.
 - `.env` ve gizli bilgiler repoya girmez.
 
 ## Definition of Done
