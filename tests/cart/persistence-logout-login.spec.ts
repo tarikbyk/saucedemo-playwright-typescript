@@ -7,11 +7,11 @@ import { PRODUCTS } from '../../data/products';
 
 const { backpack } = PRODUCTS;
 
+// Plan 2.9 iki teste ayrılmıştır: beklenen davranışlar etiketsiz testte (test:stable'da da koşar),
+// sitenin hatalı davranışları @known-bug testinde. Böylece hata düzeltildiğinde beklenen davranışlar
+// doğrulanmaya devam eder.
 test.describe('Sepet (Cart) Akışları', () => {
-  test('Sepetin logout/login sonrası kalıcılığı', {
-    tag: '@known-bug',
-    annotation: { type: 'known-bug', description: 'Sepet kullanıcılar arasında paylaşılıyor; Reset App State sonrası ürün düğmeleri sayfa yenilenene kadar "Remove" kalıyor (Bug: QA-47).' },
-  }, async ({ loggedIn: inventoryPage, loginPage, cartPage, page }) => {
+  test('Sepetin logout/login sonrası kalıcılığı', async ({ loggedIn: inventoryPage, loginPage, cartPage, page }) => {
     // 1. standard_user ile giriş yap, Backpack ekle
     await inventoryPage.add(backpack);
     await inventoryPage.expectCartCount(1);
@@ -24,10 +24,25 @@ test.describe('Sepet (Cart) Akışları', () => {
     await inventoryPage.openCart();
     await expect(cartPage.itemNames).toHaveText(backpack.name);
 
+    // 4. Burger menüden 'Reset App State' seç: sepet temizlenir
+    await cartPage.resetAppState();
+    await cartPage.expectCartCount(0);
+    await page.reload();
+    await expect(cartPage.items).toHaveCount(0);
+  });
+
+  test('Sepetin logout/login sonrası kalıcılığı: farklı kullanıcı ve Reset App State', {
+    tag: '@known-bug',
+    annotation: { type: 'known-bug', description: 'Sepet kullanıcılar arasında paylaşılıyor; Reset App State sonrası ürün düğmeleri sayfa yenilenene kadar "Remove" kalıyor (Bug: QA-47).' },
+  }, async ({ loggedIn: inventoryPage, loginPage, page }) => {
+    // 1. standard_user ile giriş yap, Backpack ekle; Logout
+    await inventoryPage.add(backpack);
+    await inventoryPage.expectCartCount(1);
+    await inventoryPage.logout();
+
     // 3. Farklı kullanıcıyla (problem_user) giriş yap
-    // Gözlem: sepet kullanıcıdan bağımsız, tarayıcı depolamasında paylaşılır (olası hata)
-    await cartPage.logout();
     await loginPage.loginAs(USERS.problem);
+    // Gözlem: sepet kullanıcıdan bağımsız, tarayıcı depolamasında paylaşılır (olası hata)
     await inventoryPage.expectCartCount(1);
     await expect(inventoryPage.removeButton(backpack)).toBeVisible();
 
@@ -38,6 +53,5 @@ test.describe('Sepet (Cart) Akışları', () => {
     await expect(inventoryPage.removeButton(backpack)).toBeVisible();
     await page.reload();
     await expect(inventoryPage.addButton(backpack)).toBeVisible();
-    await inventoryPage.expectCartCount(0);
   });
 });
